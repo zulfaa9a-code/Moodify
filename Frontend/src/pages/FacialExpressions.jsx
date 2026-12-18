@@ -320,52 +320,47 @@ const analyzeMood = async () => {
 
 const classifyMood = (scores) => {
 
+    const get = (name) => scores[name] || 0;
+
     const smile =
-        ((scores.mouthSmileLeft || 0) +
-        (scores.mouthSmileRight || 0)) / 2;
+        (get("mouthSmileLeft") + get("mouthSmileRight")) / 2;
 
     const frown =
-        ((scores.mouthFrownLeft || 0) +
-        (scores.mouthFrownRight || 0)) / 2;
+        (get("mouthFrownLeft") + get("mouthFrownRight")) / 2;
 
     const browDown =
-        ((scores.browDownLeft || 0) +
-        (scores.browDownRight || 0)) / 2;
-
-    const eyeSquint =
-        ((scores.eyeSquintLeft || 0) +
-        (scores.eyeSquintRight || 0)) / 2;
+        (get("browDownLeft") + get("browDownRight")) / 2;
 
     const eyeWide =
-        ((scores.eyeWideLeft || 0) +
-        (scores.eyeWideRight || 0)) / 2;
+        (get("eyeWideLeft") + get("eyeWideRight")) / 2;
 
-    const jawOpen = scores.jawOpen || 0;
+    const eyeSquint =
+        (get("eyeSquintLeft") + get("eyeSquintRight")) / 2;
 
-    const browInnerUp = scores.browInnerUp || 0;
+    const jawOpen = get("jawOpen");
+    const browInnerUp = get("browInnerUp");
 
 
-    // Surprised
-    if (eyeWide > 0.35 && jawOpen > 0.25) {
-        return "Surprised  😲";
+    // SURPRISED
+    if (eyeWide > 0.20 && jawOpen > 0.25) {
+        return "Surprised 😲";
     }
 
-    // Angry
-    if (browDown > 0.05 ) {
-        return "Angry  😠";
+    // HAPPY
+    if (smile > 0.20) {
+        return "Happy 😊";
     }
 
-    // Happy
-    if (smile > 0.45) {
-        return "Happy  😊";
+    // ANGRY
+    if (browDown > 0.04 && eyeSquint > 0.05) {
+        return "Angry 😠";
     }
 
-    // Sad
-    if (frown > 0.30 ) {
+    // SAD
+    if (browInnerUp > 0.35 && jawOpen < 0.15 && frown > 0.03) {
         return "Sad 😢";
     }
 
-    // Default
     return "Neutral 😐";
 };
 
