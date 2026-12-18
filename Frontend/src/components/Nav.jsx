@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import "./Nav.scss"
 
-const API = "http://localhost:3000"
+const API = "http://localhost:5050"
 
 const Nav = () => {
   const [query, setQuery] = useState("")

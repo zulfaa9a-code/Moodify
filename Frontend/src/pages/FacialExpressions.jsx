@@ -369,7 +369,7 @@ const classifyMood = (scores) => {
 const getSongs = async () => {
   try {
     const moodKey = detectedMood.split(" ")[0].toLowerCase()
-    const res = await fetch(`http://localhost:3000/songs?mood=${moodKey}`)
+    const res = await fetch(`http://localhost:5050/songs?mood=${moodKey}`)
     const data = await res.json()
     setSongs(data)
   } catch (err) {

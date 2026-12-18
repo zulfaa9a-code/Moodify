@@ -1,0 +1,46 @@
+Complete Deployment ?
+
+What is Deployment
+
+Types of deployment .(Synced with Github)
+
+
+
+. Take out dist folder from frontend -> paste in backend 
+. Launch an instance in EC2 , AWS . 
+
+4. connect to instance > in SSH Client .Connect to your instance using its Public DNS -->
+
+Install docker in the deployment machine  & your computer too.
+
+To install docker in deployment machine  -- We need to update package databasem-> sudo dnf update -y
+-- install docker from official repository -> sudo dnf install -y docker
+
+
+. Make docker image 
+   create dockerfile and .dockerignore (contains those files which arnt part of image)
+   ->  docker build -t deployment-moodify .
+    create container -> 
+  test on localhost:/5050
+
+
+
+.To make the Architecture same on deployment machine
+run -> docker buildx build --platform Linux/amd64 -t deployment-modify . --load
+
+
+
+Image is now created . push it to Docker Hub
+
+Create account on docker hub 
+next login to docker hub through terminal -> docker login (terminal will give one time code to activate)at 
+ https://login.docker.com/activate
+
+next create repository at docker hub (public ) - 
+ next-> 
+ docker tag deployment-moodify:latest zulfaa2007/deployment-moodify
+
+ push imge to docker hub : docker push zulfaa2007/deployment-moodify:latest
+
+
+Next step how to bring the image from docker hub to deployment machine (pull)
