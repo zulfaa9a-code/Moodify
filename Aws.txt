@@ -1,0 +1,6 @@
+    AWS
+After creating image  , well run into AWS ECS . 
+
+First we will take tht image to  ECR , it works like an image storage . And when ECS runs it takes the img from ECR
+
+In AWS , To upload Imag to ECR , we need a user and its credential . But we should nt provide the root/admin user's crededntials to prevent from leaking. So, We create another user by going in IAM section and give it permission onlyv of ECS . ANd we use This user's crededntials to push the image into ECR

@@ -1,0 +1,14 @@
+   DEPLOY WITH DOCKER / ECS AWS
+
+
+Frontend => build [npm run build] = > dist
+Copy dist folder content in Backend/public folder 
+run Backend server [node server.js]
+
+FROM node:20-alpine - brings OS nd Nodejs
+ 
+node:20-alpine (comibnation of node 20 and Linux) is Docker Image tag that combines Node.js v20 runtime with Alpine lInux distribution . It used to create contenarized applications . (it is abase img )
+this image we'll run into ECS , Bfore that we need to test it if its working fine 
+
+COPY ./Backend .
+Brings /Backend/public folder into environment but it dosent bring dependencies so run npm install 
